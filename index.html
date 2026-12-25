@@ -4,21 +4,369 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FIGHT MUSIC | $FM</title>
-<meta name="description" content="FIGHT MUSIC $FM — Official site linked to contract 5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump. Never surrender.">
+<meta name="description" content="FIGHT MUSIC $FM on Solana. Community built around the Number One fighter song. Never surrender. Contract 5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump.">
+<meta property="og:title" content="FIGHT MUSIC | $FM">
+<meta property="og:description" content="Community built around the Number One fighter song. Never surrender.">
+<meta property="og:image" content="https://brandonbankston82-pixel.github.io/fight-music/fm.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="fm.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0b0c0d;color:#e8e8e6;font-family:system-ui,sans-serif;text-align:center;padding:40px 20px}
-a{color:#c9cdc8}
-.address{background:#121314;border:1px solid #2a2c2e;padding:16px;margin:20px auto;max-width:600px;word-break:break-all;font-family:monospace;color:#c9cdc8}
-.btn{display:inline-block;padding:12px 20px;background:#c44a3a;color:#fff;text-decoration:none;margin:8px;border-radius:4px}
+:root{--bg:#050505;--panel:#0d0d0d;--line:#2a2a2a;--fg:#f2f2f0;--muted:#a3a3a0;--display:'Anton','Oswald',Impact,'Arial Narrow',sans-serif;--sans:'Oswald',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+a{color:var(--fg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-family:var(--display);font-size:26px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--muted)}
+nav{display:flex;gap:18px;align-items:center}
+nav a{text-decoration:none;text-transform:uppercase;font-size:14px;letter-spacing:.12em;color:var(--muted)}
+nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:2px solid var(--fg);font-family:var(--display);font-size:20px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .12s ease,background .12s ease,color .12s ease;line-height:1}
+.btn.solid{background:var(--fg);color:#000}
+.btn.solid:hover{background:#000;color:var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:#000}
+.btn:active{transform:translateY(1px)}
+.top .btn{padding:8px 14px;font-size:16px}
+.hero{padding:48px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 25% 40%,#161616 0%,#050505 65%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:center}
+.poster{margin:0;border:3px solid var(--fg);background:#000;box-shadow:0 0 0 8px #000,0 0 0 9px #333,0 30px 60px rgba(0,0,0,.8)}
+.poster img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.kicker{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,9vw,118px);line-height:.88;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h1 small{display:block;font-size:.42em;color:var(--muted);margin-top:.12em;letter-spacing:.04em}
+.tagline{font-family:var(--display);font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:22px 0 6px;text-transform:uppercase}
+.desc{color:var(--muted);font-size:19px;margin:0 0 26px;max-width:560px}
+.ca-box{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin:0 0 20px}
+.ca-label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ca-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ca{font-family:var(--mono);font-size:15px;word-break:break-all;flex:1 1 260px;color:var(--fg)}
+.copy{border:1px solid var(--fg);background:transparent;color:var(--fg);font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:13px;padding:8px 14px;cursor:pointer}
+.copy:hover{background:var(--fg);color:#000}
+.copy.done{background:var(--fg);color:#000}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5vw,60px);margin:0 0 6px;text-transform:uppercase;line-height:1}
+.sub{color:var(--muted);margin:0 0 26px;font-size:16px}
+.sub .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-right:8px;vertical-align:middle;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--panel);padding:20px 18px;min-height:118px}
+.stat .l{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.stat .v{font-family:var(--display);font-size:clamp(26px,3vw,38px);line-height:1;word-break:break-word}
+.stat .n{font-size:13px;color:var(--muted);margin-top:8px}
+.stat .v.na{font-family:var(--sans);font-size:18px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-top:6px}
+.up{color:#fff}.down{color:#bdbdbd;text-decoration:line-through;text-decoration-thickness:2px}
+.bar{display:flex;height:10px;border:1px solid var(--line);margin-top:12px;background:#1a1a1a}
+.bar i{display:block;height:100%;background:var(--fg)}
+.bar b{display:block;height:100%;background:#555}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;color:var(--muted);font-size:14px}
+.meta b{color:var(--fg);font-weight:500}
+.chart{border:2px solid var(--fg);background:#000;margin-top:28px}
+.chart iframe{display:block;width:100%;height:620px;border:0}
+.chart-fallback{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.about p{font-size:20px;line-height:1.5;margin:0 0 16px}
+.quote{font-family:var(--display);font-size:clamp(30px,4vw,48px);line-height:1.05;text-transform:uppercase;border-left:6px solid var(--fg);padding-left:20px;margin:0}
+.facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts li span:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:13px;padding-top:3px}
+.facts li span:last-child{text-align:right;word-break:break-all}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--panel);padding:24px 20px}
+.step .num{font-family:var(--display);font-size:54px;line-height:1;color:#3a3a3a}
+.step h3{font-family:var(--display);font-weight:400;font-size:26px;margin:8px 0 6px;text-transform:uppercase}
+.step p{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
+.share{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:40px 0 48px;color:var(--muted);font-size:14px;line-height:1.6}
+footer .big{font-family:var(--display);font-size:40px;color:var(--fg);text-transform:uppercase;margin-bottom:14px}
+footer p{margin:0 0 8px}
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:1fr;gap:30px}
+ .poster{max-width:360px;margin:0 auto}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about,.steps{grid-template-columns:1fr}
+ nav a:not(.btn){display:none}
+ .chart iframe{height:520px}
+}
+@media (max-width:420px){
+ .stats{grid-template-columns:1fr}
+ .actions .btn,.share .btn{width:100%}
+ .brand{font-size:22px}
+}
 </style>
 </head>
 <body>
-<h1>FIGHT MUSIC | $FM</h1>
-<p>Official site for the $FM token.</p>
-<div class="address">5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump</div>
-<p>Contract linked. Live market data via DexScreener.</p>
-<a class="btn" href="https://pump.fun/c/eefa0e1b-d106-483d-a779-19f14fc1e3ab/BeazyB43">Buy $FM on Pump.fun (BeazyB43)</a><br>
-<a class="btn" href="https://dexscreener.com/solana/5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump">View on DexScreener</a>
-<p style="margin-top:30px;font-size:12px;color:#9a9e99">Replace this with the full HTML for the complete live dashboard version.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">FIGHT MUSIC <span>|$FM</span></a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#about">About</a>
+      <a href="#how">How to buy</a>
+      <a class="btn solid" href="https://pump.fun/c/eefa0e1b-d106-483d-a779-19f14fc1e3ab/BeazyB43" target="_blank" rel="noopener">Buy $FM</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <figure class="poster">
+      <img src="fm.jpg" width="784" height="1168" alt="Black-and-white Fight Music poster reading THIS IS NOW THE NUMBER ONE SONG and I'M A FIGHTER">
+    </figure>
+    <div>
+      <p class="kicker">Solana &middot; Pump.fun</p>
+      <h1>FIGHT MUSIC<small>| $FM</small></h1>
+      <p class="tagline">Never surrender.</p>
+      <p class="desc">&ldquo;Community built around the Number One fighter song. Never surrender.&rdquo;</p>
+
+      <div class="ca-box">
+        <div class="ca-label">Contract address</div>
+        <div class="ca-row">
+          <code class="ca" id="ca">5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump</code>
+          <button class="copy" id="copyBtn" type="button">Copy CA</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn solid" href="https://pump.fun/c/eefa0e1b-d106-483d-a779-19f14fc1e3ab/BeazyB43" target="_blank" rel="noopener">Buy $FM on Pump.fun</a>
+        <a class="btn ghost" href="https://dexscreener.com/solana/5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump" target="_blank" rel="noopener">DexScreener</a>
+        <a class="btn ghost" href="https://pump.fun/coin/5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump" target="_blank" rel="noopener">Pump.fun coin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="wrap">
+    <h2>Live dashboard</h2>
+    <p class="sub"><span class="dot"></span><span id="status">Loading live data from DexScreener&hellip;</span></p>
+    <div class="stats">
+      <div class="stat"><div class="l" id="priceLabel">Price (USD)</div><div class="v" id="price">--</div><div class="n" id="priceNative"></div></div>
+      <div class="stat"><div class="l" id="mcapLabel">Market cap</div><div class="v" id="mcap">--</div><div class="n" id="fdv"></div></div>
+      <div class="stat"><div class="l">Liquidity</div><div class="v" id="liq">--</div><div class="n" id="liqNote"></div></div>
+      <div class="stat"><div class="l">Volume 24h</div><div class="v" id="vol24">--</div><div class="n" id="volOther"></div></div>
+      <div class="stat"><div class="l">Change 1h</div><div class="v" id="chg1">--</div><div class="n" id="chgOther"></div></div>
+      <div class="stat"><div class="l">Change 24h</div><div class="v" id="chg24">--</div><div class="n" id="chg5"></div></div>
+      <div class="stat"><div class="l">Buys / sells 24h</div><div class="v" id="tx24">--</div><div class="n" id="txOther"></div><div class="bar" id="bar24" hidden><i></i><b></b></div></div>
+      <div class="stat"><div class="l">Buys / sells 1h</div><div class="v" id="tx1">--</div><div class="n" id="tx5"></div><div class="bar" id="bar1" hidden><i></i><b></b></div></div>
+    </div>
+    <div class="meta" id="pairMeta"></div>
+
+    <div class="chart">
+      <iframe id="chart" title="DexScreener chart for $FM" loading="lazy" allow="clipboard-write" src="https://dexscreener.com/solana/5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump?embed=1&amp;theme=dark&amp;trades=0&amp;info=0"></iframe>
+      <div class="chart-fallback">Chart by DexScreener. If it doesn't load, <a href="https://dexscreener.com/solana/5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump" target="_blank" rel="noopener">open $FM on DexScreener</a>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About $FM</h2>
+      <p>&ldquo;Community built around the Number One fighter song. Never surrender.&rdquo;</p>
+      <p>Fight Music ($FM) is a community token launched on Pump.fun on Solana. The poster says it all: <em>This is now the number one song. I'm a fighter.</em></p>
+      <p class="quote">Never surrender.</p>
+      <div class="share">
+        <a class="btn ghost" id="shareX" href="#" target="_blank" rel="noopener">Share on X</a>
+        <button class="copy" id="copyPost" type="button" style="padding:13px 18px">Copy callout text</button>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span>Name</span><span>Fight Music</span></li>
+      <li><span>Symbol</span><span>$FM</span></li>
+      <li><span>Chain</span><span>Solana</span></li>
+      <li><span>Launched on</span><span>Pump.fun</span></li>
+      <li><span>Contract</span><span>5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How to buy</h2>
+    <p class="sub">Three steps. Always double-check the contract address.</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Get a Solana wallet</h3><p>Install a Solana wallet such as Phantom or Solflare and fund it with SOL.</p></div>
+      <div class="step"><div class="num">02</div><h3>Open the buy link</h3><p>Tap <a href="https://pump.fun/c/eefa0e1b-d106-483d-a779-19f14fc1e3ab/BeazyB43" target="_blank" rel="noopener">Buy $FM on Pump.fun</a> and connect your wallet.</p></div>
+      <div class="step"><div class="num">03</div><h3>Verify the CA</h3><p>Make sure the contract matches <span style="font-family:var(--mono);font-size:13px">5JwiWRkL&hellip;Gbhpump</span> before you trade. Other coins can copy a name.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Never surrender.</div>
+    <p>Community site for Fight Music ($FM). Not affiliated with, endorsed by, or sponsored by Donald Trump, Jon Kahn, or any record label.</p>
+    <p>$FM is a speculative meme token. Prices can move sharply and you can lose what you put in. Nothing on this site is financial advice. DYOR.</p>
+    <p>Market data from the public DexScreener API.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CA = "5JwiWRkLzATwABWHfmZptd7gygiUeU2cwT3R2Gbhpump";
+  var API = "https://api.dexscreener.com/latest/dex/tokens/" + CA;
+  var NA = "Unavailable";
+
+  function $(id){ return document.getElementById(id); }
+  function copyText(text, btn, doneLabel, label){
+    function ok(){ btn.textContent = doneLabel; btn.classList.add("done"); setTimeout(function(){ btn.textContent = label; btn.classList.remove("done"); }, 1800); }
+    function fallback(){
+      var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch(e) { btn.textContent = "Copy failed"; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  }
+  $("copyBtn").addEventListener("click", function(){ copyText(CA, $("copyBtn"), "Copied", "Copy CA"); });
+
+  var post = "\u{1F94A} FIGHT MUSIC ($FM)\nCA: " + CA + "\n\n\u201CCommunity built around the Number One fighter song. Never surrender.\u201D\n\nhttps://brandonbankston82-pixel.github.io/fight-music/\n\nNot financial advice. DYOR.";
+  $("copyPost").addEventListener("click", function(){ copyText(post, $("copyPost"), "Copied", "Copy callout text"); });
+  $("shareX").href = "https://x.com/intent/post?text=" + encodeURIComponent(post);
+
+  function has(v){ return v !== undefined && v !== null && v !== "" && !(typeof v === "number" && isNaN(v)); }
+  function num(v){ var n = Number(v); return isNaN(n) ? null : n; }
+  function usd(v){
+    var n = num(v); if (n === null) return null;
+    if (n === 0) return "$0";
+    if (Math.abs(n) < 0.01) return "$" + n.toPrecision(3);
+    if (Math.abs(n) < 1) return "$" + n.toFixed(4);
+    return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+  function compact(v){
+    var n = num(v); if (n === null) return null;
+    var a = Math.abs(n);
+    if (a >= 1e9) return "$" + (n/1e9).toFixed(2) + "B";
+    if (a >= 1e6) return "$" + (n/1e6).toFixed(2) + "M";
+    if (a >= 1e4) return "$" + (n/1e3).toFixed(1) + "K";
+    return "$" + n.toLocaleString("en-US", { maximumFractionDigits: a < 100 ? 2 : 0 });
+  }
+  function set(id, value, note){
+    var el = $(id);
+    if (value === null || value === undefined) { el.textContent = NA; el.classList.add("na"); }
+    else { el.textContent = value; el.classList.remove("na"); }
+    if (note !== undefined) el.classList.remove("up","down");
+  }
+  function pct(v){
+    var n = num(v); if (!has(v) || n === null) return null;
+    return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+  }
+  function setPct(id, v){
+    var el = $(id), s = pct(v);
+    el.classList.remove("up","down");
+    if (s === null) { el.textContent = NA; el.classList.add("na"); return; }
+    el.textContent = s; el.classList.remove("na");
+    var n = Number(v); if (n > 0) el.classList.add("up"); else if (n < 0) el.classList.add("down");
+  }
+  function txns(t){ if (!t || !has(t.buys) || !has(t.sells)) return null; return t; }
+  function setBar(id, t){
+    var bar = $(id); if (!t) { bar.hidden = true; return; }
+    var total = t.buys + t.sells; bar.hidden = false;
+    bar.children[0].style.width = total ? (t.buys/total*100) + "%" : "0%";
+    bar.children[1].style.width = total ? (t.sells/total*100) + "%" : "0%";
+  }
+  function pickPair(pairs){
+    var list = (pairs || []).filter(function(p){ return p && p.chainId === "solana" && p.baseToken && p.baseToken.address === CA; });
+    if (!list.length) list = (pairs || []).filter(function(p){ return p && p.chainId === "solana"; });
+    list.sort(function(a,b){ return ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0); });
+    // Prefer a pair that reports USD price/liquidity if the deepest one doesn't.
+    var withUsd = list.filter(function(p){ return has(p.priceUsd); });
+    return withUsd.length ? withUsd[0] : list[0];
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  function render(p){
+    var quote = p.quoteToken && p.quoteToken.symbol ? p.quoteToken.symbol : "";
+    if (has(p.priceUsd) && Number(p.priceUsd) !== 0) {
+      $("priceLabel").textContent = "Price (USD)";
+      set("price", usd(p.priceUsd));
+      $("priceNative").textContent = has(p.priceNative) ? (Number(p.priceNative).toPrecision(4) + (quote ? " " + quote : "")) : "";
+    } else if (has(p.priceNative)) {
+      $("priceLabel").textContent = "Price" + (quote ? " (" + quote + ")" : "");
+      set("price", Number(p.priceNative).toPrecision(4) + (quote ? " " + quote : ""));
+      $("priceNative").textContent = "USD price unavailable";
+    } else {
+      $("priceLabel").textContent = "Price (USD)";
+      set("price", null);
+      $("priceNative").textContent = "";
+    }
+
+    if (has(p.marketCap)) { $("mcapLabel").textContent = "Market cap"; set("mcap", compact(p.marketCap)); }
+    else if (has(p.fdv)) { $("mcapLabel").textContent = "FDV"; set("mcap", compact(p.fdv)); }
+    else { $("mcapLabel").textContent = "Market cap"; set("mcap", null); }
+    $("fdv").textContent = has(p.marketCap) && has(p.fdv) ? "FDV " + compact(p.fdv) : "";
+
+    var liq = p.liquidity || {};
+    set("liq", has(liq.usd) ? compact(liq.usd) : null);
+    $("liqNote").textContent = !has(liq.usd) && p.dexId === "pumpfun" ? "Not reported while on the bonding curve" : "";
+
+    var vol = p.volume || {};
+    set("vol24", has(vol.h24) ? compact(vol.h24) : null);
+    var vo = [];
+    if (has(vol.h6)) vo.push("6h " + compact(vol.h6));
+    if (has(vol.h1)) vo.push("1h " + compact(vol.h1));
+    $("volOther").textContent = vo.join(" \u00B7 ");
+
+    var pc = p.priceChange || {};
+    setPct("chg1", pc.h1);
+    var co = [];
+    if (has(pc.m5)) co.push("5m " + pct(pc.m5));
+    if (has(pc.h6)) co.push("6h " + pct(pc.h6));
+    $("chgOther").textContent = co.join(" \u00B7 ");
+    setPct("chg24", pc.h24);
+    $("chg5").textContent = has(pc.m5) ? "5m " + pct(pc.m5) : "";
+
+    var tx = p.txns || {};
+    var t24 = txns(tx.h24), t1 = txns(tx.h1), t6 = txns(tx.h6), t5 = txns(tx.m5);
+    set("tx24", t24 ? t24.buys + " / " + t24.sells : null);
+    $("txOther").textContent = t6 ? "6h " + t6.buys + " / " + t6.sells : "";
+    setBar("bar24", t24);
+    set("tx1", t1 ? t1.buys + " / " + t1.sells : null);
+    $("tx5").textContent = t5 ? "5m " + t5.buys + " / " + t5.sells : "";
+    setBar("bar1", t1);
+
+    var meta = [];
+    if (p.dexId) meta.push("DEX <b>" + esc(p.dexId === "pumpfun" ? "Pump.fun bonding curve" : p.dexId) + "</b>");
+    if (quote) meta.push("Quoted in <b>" + esc(quote) + "</b>");
+    if (p.pairAddress) meta.push("Pair <b style=\"font-family:var(--mono);font-size:12px\">" + esc(p.pairAddress) + "</b>");
+    if (p.pairCreatedAt) meta.push("Pair created <b>" + esc(new Date(p.pairCreatedAt).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + " ET</b>");
+    $("pairMeta").innerHTML = meta.map(function(m){ return "<span>" + m + "</span>"; }).join("");
+
+    if (p.pairAddress) {
+      var src = "https://dexscreener.com/solana/" + encodeURIComponent(p.pairAddress) + "?embed=1&theme=dark&trades=0&info=0";
+      var f = $("chart");
+      if (f.getAttribute("data-pair") !== p.pairAddress) { f.src = src; f.setAttribute("data-pair", p.pairAddress); }
+    }
+  }
+
+  function unavailableAll(msg){
+    ["price","mcap","liq","vol24","chg1","chg24","tx24","tx1"].forEach(function(id){ set(id, null); });
+    $("status").textContent = msg;
+  }
+
+  function load(){
+    fetch(API, { cache: "no-store" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(d){
+      var p = pickPair(d && d.pairs);
+      if (!p) { unavailableAll("DexScreener has no pair data for this token yet."); return; }
+      render(p);
+      $("status").textContent = "Live from DexScreener \u00B7 updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" }) + " \u00B7 refreshes every 30s";
+    }).catch(function(){
+      unavailableAll("Live data unavailable right now. Retrying\u2026");
+    });
+  }
+  load();
+  setInterval(load, 30000);
+})();
+</script>
 </body>
 </html>
